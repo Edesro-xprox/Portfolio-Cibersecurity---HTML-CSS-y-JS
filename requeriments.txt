@@ -1,0 +1,4 @@
+Requerimientos para portafolio:
+- Check de cloudflare para prevenir ataques DDos.
+- Para el dominio poner el nombre Richard y otro término más (como analista, pentester o hacker).
+- Habrá tema de soporte posteriormente.
