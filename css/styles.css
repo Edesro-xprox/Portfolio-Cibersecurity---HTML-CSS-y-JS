@@ -464,7 +464,132 @@ header {
     border-radius: 2rem;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    min-height: 240px;
+    /* min-height: 240px; */
+    box-shadow: 0 10px 30px rgba(3, 10, 24, 0.25);
+}
+
+.experience-timeline {
+    position: relative;
+    /* max-width: 1040px; */
+    margin: 0 auto;
+    padding-left: 0;
+}
+
+.experience-timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(56, 222, 187, 0.1), rgba(56, 222, 187, 0.9), rgba(56, 222, 187, 0.1));
+}
+
+.experience-timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+}
+
+.experience-timeline-item:nth-child(odd) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: 53%;
+}
+
+.experience-timeline-item:nth-child(even) {
+    justify-content: flex-end;
+    padding-left: 0;
+    padding-right: 53%;
+}
+
+/* .experience-date-item:nth-child(even) {
+    justify-content: flex-end;
+    padding-left: 53%; */
+    /* padding-right: 0;
+} */
+
+/* .experience-date-item:nth-child(odd) {
+    justify-content: flex-end;
+    padding-left: 53%;
+    padding-right: 0;
+} */
+
+.experience-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.experience-timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 1.8rem;
+    width: 18px;
+    height: 18px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 6px rgba(56, 222, 187, 0.16);
+}
+
+.experience-date-badge {
+    position: absolute;
+    top: 1.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(56, 222, 187, 0.16);
+    border: 1px solid rgba(56, 222, 187, 0.24);
+    color: #f8fafc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.experience-timeline-item:nth-child(odd) .experience-date-badge {
+    left: calc(50% - 12rem);
+}
+
+.experience-timeline-item:nth-child(even) .experience-date-badge {
+    left: calc(50% + 1.5rem);
+}
+
+.experience-item-shell {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: min(100%, 760px);
+    max-width: 760px;
+}
+
+.timeline-card {
+    position: relative;
+    width: min(100%, 560px);
+    flex: 1 1 0;
+}
+
+.experience-date-column {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    padding: 0.5rem;
+    border-radius: 0 2rem 2rem 0;
+    background: linear-gradient(135deg, rgba(56, 222, 187, 0.2), rgba(26, 163, 198, 0.4));
+    border: 1px solid rgba(56, 222, 187, 0.22);
+    border-left: 0;
+    color: #f8fafc;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.experience-date-column span {
+    display: block;
 }
 
 .experience-icon {
@@ -503,14 +628,68 @@ header {
 .experience-card ul li{
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.85rem;
+    gap: 0.5rem;
+    height: 4.5rem;
+    /* margin-bottom: 10px; */
 }
 
 .experience-card ul li span:first-child {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+@media (max-width: 640px) {
+    .experience-timeline-line {
+        left: 10px;
+        transform: none;
+    }
+
+    .experience-timeline-dot {
+        left: 2px;
+        transform: none;
+    }
+
+    .experience-timeline-item,
+    .experience-timeline-item:nth-child(odd),
+    .experience-timeline-item:nth-child(even) {
+        justify-content: flex-start;
+        padding-left: 1.5rem;
+        padding-right: 0;
+    }
+
+    .experience-timeline-item:nth-child(even) .experience-date-badge,
+    .experience-timeline-item:nth-child(odd) .experience-date-badge
+    {
+        left: 2rem;
+    }
+
+    .experience-item-shell {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .experience-date-badge {
+        top: -0.2rem;
+        left: 1.7rem;
+        font-size: 0.7rem;
+        padding: 0.32rem 0.6rem;
+    }
+
+    .experience-card {
+        border-radius: 2rem;
+    }
+
+    .experience-card ul li{
+        height: 6.5rem;
+    }
+
+    .experience-date-column {
+        min-height: 90px;
+        border-radius: 0 0 2rem 2rem;
+        border-left: 1px solid rgba(56, 222, 187, 0.22);
+        border-top: 0;
+    }
 }
 
 .project-card {
@@ -575,6 +754,10 @@ header {
     border-radius: 1rem;
 }
 
+.project-button:hover{
+    background: rgba(56, 222, 187, 0.2);
+}
+
 .cert-card {
     padding: 1.7rem;
     border-radius: 1.8rem;
@@ -620,9 +803,9 @@ header {
 
 .footer-brand-title {
     font-size: 1.1rem;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    /* letter-spacing: 0.08em; */
 }
 
 .footer-brand-role {
